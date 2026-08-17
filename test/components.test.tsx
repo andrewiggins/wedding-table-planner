@@ -115,6 +115,42 @@ describe("workspace components", () => {
 		expect(onChoose).toHaveBeenCalledWith("New Person");
 	});
 
+	it("shows available guests when the members field is clicked", () => {
+		const root = document.getElementById("test-root")!;
+		const onChoose = vi.fn();
+		act(() =>
+			render(
+				<GuestNameInput
+					guests={[
+						{ id: "ada", name: "Ada Lovelace" },
+						{ id: "grace", name: "Grace Hopper" },
+					]}
+					excludedIds={["ada"]}
+					onChoose={onChoose}
+				/>,
+				root,
+			),
+		);
+		const field = document.querySelector(
+			".guest-combobox input",
+		) as HTMLInputElement;
+		click(field);
+		const list = document.querySelector(
+			'.guest-combobox [role="listbox"]',
+		) as HTMLDialogElement;
+		expect(list.open).toBe(true);
+		expect(list.textContent).toContain("Grace Hopper");
+		expect(list.textContent).not.toContain("Ada Lovelace");
+		const option = [...list.querySelectorAll("button")].find(
+			(button) => button.textContent === "Grace Hopper",
+		)!;
+		click(option);
+		expect(onChoose).toHaveBeenCalledWith({
+			id: "grace",
+			name: "Grace Hopper",
+		});
+	});
+
 	it("switches strategy and can cancel worker optimization", () => {
 		class WorkerStub {
 			public onmessage: ((event: MessageEvent) => void) | null = null;

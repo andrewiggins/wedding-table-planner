@@ -45,6 +45,7 @@ export const GuestNameInput = ({
 				<ComboboxInput
 					value={query}
 					placeholder="Find or create a guest…"
+					aria-label="Find or create a guest"
 					onInput={(event) => setQuery(event.currentTarget.value)}
 					onKeyDown={(event) => {
 						if (event.key === "Enter" && query.trim()) {
@@ -63,21 +64,16 @@ export const GuestNameInput = ({
 					Add
 				</Button>
 			</div>
-			<ComboboxList
-				role="listbox"
-				open={Boolean(query && available.length > 0)}
-				aria-label="Matching guests"
-			>
-				{query &&
-					available.map((guest) => (
-						<ComboboxOption
-							type="button"
-							key={guest.id}
-							onClick={() => choose(guest)}
-						>
-							{guest.name}
-						</ComboboxOption>
-					))}
+			<ComboboxList role="listbox" aria-label="Matching guests">
+				{available.map((guest) => (
+					<ComboboxOption
+						type="button"
+						key={guest.id}
+						onClick={() => choose(guest)}
+					>
+						{guest.name}
+					</ComboboxOption>
+				))}
 			</ComboboxList>
 		</Combobox>
 	);
