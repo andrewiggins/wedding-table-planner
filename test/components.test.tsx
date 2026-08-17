@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../src/app";
 import { ArrangePanel } from "../src/features/arrange/arrange-panel";
 import { GuestNameInput } from "../src/features/guests/guest-name-input";
+import { TablesPanel } from "../src/features/tables/tables-panel";
 
 const click = (element: Element): void => {
 	act(() => {
@@ -60,8 +61,39 @@ describe("workspace components", () => {
 		expect(document.querySelector(".guest-list")?.textContent).toContain(
 			"Grace Hopper",
 		);
+		const removeButton = [
+			...document.querySelectorAll(".guest-list button"),
+		].find((button) => button.textContent === "Remove");
+		expect(removeButton?.getAttribute("aria-label")).toBe(
+			"Delete Grace Hopper",
+		);
 		expect(window.localStorage.getItem("wedding-table-planner:v1")).toContain(
 			"Grace Hopper",
+		);
+	});
+
+	it("makes table removal explicit", () => {
+		const root = document.getElementById("test-root")!;
+		act(() =>
+			render(
+				<TablesPanel
+					plan={{
+						guests: [],
+						groups: [],
+						couples: [],
+						tables: [{ id: "table", name: "Family table", capacity: 8 }],
+						keepCouplesTogether: true,
+					}}
+					onChange={vi.fn()}
+				/>,
+				root,
+			),
+		);
+		const removeButton = [...document.querySelectorAll("button")].find(
+			(button) => button.textContent === "Remove table",
+		);
+		expect(removeButton?.getAttribute("aria-label")).toBe(
+			"Remove Family table",
 		);
 	});
 

@@ -80,11 +80,12 @@ const EditableGuest = ({
 			<Dialog>
 				<Dialog.Trigger>
 					<Button
+						class="remove-button"
 						variant="ghost"
-						size="icon"
+						size="sm"
 						aria-label={`Delete ${guest.name}`}
 					>
-						×
+						Remove
 					</Button>
 				</Dialog.Trigger>
 				<Dialog.Content
@@ -427,6 +428,7 @@ export const GuestsPanel = ({
 												Edit
 											</Button>
 											<Button
+												class="remove-button"
 												size="sm"
 												variant="ghost"
 												aria-label={`Delete ${group.name}`}
@@ -439,7 +441,7 @@ export const GuestsPanel = ({
 													})
 												}
 											>
-												×
+												Remove
 											</Button>
 										</div>
 									</div>
@@ -531,6 +533,7 @@ export const GuestsPanel = ({
 										<span>Couple</span>
 									</div>
 									<Button
+										class="remove-button"
 										size="sm"
 										variant="ghost"
 										aria-label={`Delete couple ${guestName(couple.partnerIds[0])} and ${guestName(couple.partnerIds[1])}`}
@@ -543,7 +546,7 @@ export const GuestsPanel = ({
 											})
 										}
 									>
-										×
+										Remove
 									</Button>
 								</div>
 							))}

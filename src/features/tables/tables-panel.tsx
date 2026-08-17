@@ -149,13 +149,15 @@ export const TablesPanel = ({
 								/>
 							</div>
 							<Button
-								variant="ghost"
+								class="remove-button"
+								variant="outline"
 								size="sm"
+								aria-label={`Remove ${table.name}`}
 								onClick={() =>
 									onChange(plan.tables.filter((item) => item.id !== table.id))
 								}
 							>
-								Remove
+								Remove table
 							</Button>
 						</Card>
 					))}
