@@ -20,7 +20,7 @@ importers:
         specifier: ^0.1.4
         version: 0.1.4(preact@10.27.2)
       preact:
-        specifier: ^10.22.1
+        specifier: ^10.27.2
         version: 10.27.2
     devDependencies:
       '@preact/preset-vite':

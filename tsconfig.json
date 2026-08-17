@@ -17,6 +17,7 @@
 		"erasableSyntaxOnly": true,
 		"allowImportingTsExtensions": true,
 		"forceConsistentCasingInFileNames": true,
+		"skipLibCheck": true,
 		"composite": true,
 		"emitDeclarationOnly": true
 	},

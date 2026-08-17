@@ -19,7 +19,7 @@
   "license": "MIT",
   "dependencies": {
     "kinu": "^0.1.4",
-    "preact": "^10.22.1"
+    "preact": "^10.27.2"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.2",
