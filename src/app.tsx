@@ -2,6 +2,7 @@ import { Alert, Button, Card, Dialog, Tab, TabList, TabPanel } from "kinu";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useReducer, useState } from "preact/hooks";
 import type { AppState } from "./domain/types";
+import { GuestsPanel } from "./features/guests/guests-panel";
 import {
 	deserializeState,
 	loadState,
@@ -208,13 +209,7 @@ export const App = (): JSX.Element => {
 					</div>
 
 					<TabPanel hidden={step !== "guests"}>
-						<Card padding="lg" class="empty-state">
-							<div class="empty-icon" aria-hidden="true">
-								♡
-							</div>
-							<h3>Your guest story starts here</h3>
-							<p>Guest and relationship editing arrives in the next phase.</p>
-						</Card>
+						<GuestsPanel state={state} dispatch={dispatch} />
 					</TabPanel>
 					<TabPanel hidden={step !== "tables"}>
 						<Card padding="lg" class="empty-state">
