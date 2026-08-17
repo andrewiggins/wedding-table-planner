@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { generateOptimizedSeating } from "../src/domain/optimizer";
 import type { WeddingPlanV1 } from "../src/domain/types";
 import {
 	assertValidSeating,
@@ -97,5 +98,42 @@ describe("random seating strategy", () => {
 		const result = generateRandomSeating(plan, 42);
 		expect(result.metrics.knownPairWeight).toBe(0);
 		expect(result.metrics.unfamiliarPairPercentage).toBe(100);
+	});
+});
+
+describe("optimized seating strategies", () => {
+	it("keeps the together objective at or above its random baseline", () => {
+		const plan = planFixture();
+		const baseline = generateRandomSeating(plan, 789);
+		const optimized = generateOptimizedSeating(plan, "together", 789, {
+			starts: 3,
+			iterationsPerStart: 120,
+		});
+		expect(optimized.metrics.knownPairWeight).toBeGreaterThanOrEqual(
+			baseline.metrics.knownPairWeight,
+		);
+		expect(() => assertValidSeating(plan, optimized)).not.toThrow();
+	});
+
+	it("keeps the meet-new objective at or above its random baseline", () => {
+		const plan = planFixture();
+		const baseline = generateRandomSeating(plan, 123);
+		const optimized = generateOptimizedSeating(plan, "meet-new", 123, {
+			starts: 3,
+			iterationsPerStart: 120,
+		});
+		const score = (result: typeof baseline): number =>
+			result.metrics.unfamiliarPairPercentage * 10 -
+			result.metrics.knownPairWeight;
+		expect(score(optimized)).toBeGreaterThanOrEqual(score(baseline));
+		expect(() => assertValidSeating(plan, optimized)).not.toThrow();
+	});
+
+	it("is deterministic with a fixed seed", () => {
+		const plan = planFixture();
+		const options = { starts: 2, iterationsPerStart: 80 };
+		expect(generateOptimizedSeating(plan, "together", 55, options)).toEqual(
+			generateOptimizedSeating(plan, "together", 55, options),
+		);
 	});
 });
