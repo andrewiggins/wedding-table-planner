@@ -1,0 +1,11 @@
+I'd like to build a website that helps couples plan the table arrangements at their wedding. The two core inputs are the guest list and the table list.
+
+The guest list should be groups of people who know each other and a weight that approximates how close they are. People's names should be unique so that people can be listed in groups multiple times. The input to add a name should provide a dropdown of previously entered names to make it easy to reuse names, but also not interfere with entering new names. There should also be a way to define who are couples. Since generally couples always sit together. The output of this input is a graph that demonstrates how people are connected to each other. Let's provide a neat visualization of this social graph.
+
+Next is the table list. This should provide a way to define the tables at the wedding. It should be easy to define a table as a grouping of seats. Sometimes weddings have tables with unique number of seats and sometimes tables all have the same number. It should be easy to define the number of tables with a certain number of seats. Validate that there are enough seats for every guest.
+
+The final output of these two inputs is a seating chart for who sits at which table. To do this we need to design algorithms for how to assign people to seats. Using the graph of how guests know each other, let's design a couple different algorithms a user can switch between to seat their guests at the wedding. For example, there could be an arrangement that is random, one that optimizes for people sitting next to people they know, and another for optimizing people to meet new people. There should be an option for whether to split couples or not.
+
+For a UI library, let's try to use Kinu: https://github.com/developit/kinu.
+
+This is an ambitious project. Come up with a good phased approach to implement this. Let's use good architectural principles like encapsulation and "do-one-thing" to keep the architecture easy to understand. But also, don't over architect. Not everything needs an adapter or factory. Some things can be simple and inline. So try to balance these concerns and think through where we need complexity, and where simple is good enough.
