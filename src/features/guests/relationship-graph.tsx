@@ -44,9 +44,18 @@ export const RelationshipGraphView = ({
 	useEffect(() => {
 		const next = createGraphSimulation(graph, 760, 430);
 		simulationRef.current = next.simulation;
-		next.simulation.on("tick", () =>
-			setLayout({ nodes: [...next.nodes], links: [...next.links] }),
-		);
+		if (
+			typeof window.matchMedia === "function" &&
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			next.simulation.stop();
+			for (let tick = 0; tick < 120; tick += 1) next.simulation.tick();
+			setLayout({ nodes: [...next.nodes], links: [...next.links] });
+		} else {
+			next.simulation.on("tick", () =>
+				setLayout({ nodes: [...next.nodes], links: [...next.links] }),
+			);
+		}
 		return () => next.simulation.stop();
 	}, [graph]);
 

@@ -136,4 +136,27 @@ describe("optimized seating strategies", () => {
 			generateOptimizedSeating(plan, "together", 55, options),
 		);
 	});
+
+	it("keeps a dense 300-guest plan valid", () => {
+		const plan: WeddingPlanV1 = {
+			guests: Array.from({ length: 300 }, (_, index) => ({
+				id: `dense-guest-${index}`,
+				name: `Dense Guest ${index + 1}`,
+			})),
+			groups: [],
+			couples: [],
+			tables: Array.from({ length: 30 }, (_, index) => ({
+				id: `dense-table-${index}`,
+				name: `Dense Table ${index + 1}`,
+				capacity: 10,
+			})),
+			keepCouplesTogether: false,
+		};
+		const result = generateOptimizedSeating(plan, "meet-new", 2026, {
+			starts: 2,
+			iterationsPerStart: 120,
+		});
+		expect(() => assertValidSeating(plan, result)).not.toThrow();
+		expect(Object.values(result.assignments).flat()).toHaveLength(300);
+	});
 });

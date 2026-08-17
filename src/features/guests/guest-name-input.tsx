@@ -63,9 +63,13 @@ export const GuestNameInput = ({
 					Add
 				</Button>
 			</div>
-			{query && available.length > 0 && (
-				<ComboboxList open aria-label="Matching guests">
-					{available.map((guest) => (
+			<ComboboxList
+				role="listbox"
+				open={Boolean(query && available.length > 0)}
+				aria-label="Matching guests"
+			>
+				{query &&
+					available.map((guest) => (
 						<ComboboxOption
 							type="button"
 							key={guest.id}
@@ -74,8 +78,7 @@ export const GuestNameInput = ({
 							{guest.name}
 						</ComboboxOption>
 					))}
-				</ComboboxList>
-			)}
+			</ComboboxList>
 		</Combobox>
 	);
 };

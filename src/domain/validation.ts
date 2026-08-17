@@ -135,6 +135,8 @@ const parseTable = (value: unknown, index: number): WeddingTable => {
 const parsePlan = (value: unknown): WeddingPlanV1 => {
 	const raw = requireRecord(value, "Plan");
 	const guests = requireArray(raw.guests, "Guests").map(parseGuest);
+	if (guests.length > 300)
+		throw new PlanValidationError("A plan can contain up to 300 guests.");
 	const groups = requireArray(raw.groups, "Groups").map(parseGroup);
 	const couples = requireArray(raw.couples, "Couples").map(parseCouple);
 	const tables = requireArray(raw.tables, "Tables").map(parseTable);
@@ -234,6 +236,19 @@ const parseArrangement = (
 		throw new PlanValidationError(
 			"Arrangement must assign every guest exactly once.",
 		);
+	if (plan.keepCouplesTogether) {
+		for (const couple of plan.couples) {
+			if (
+				!Object.values(assignments).some((ids) =>
+					couple.partnerIds.every((id) => ids.includes(id)),
+				)
+			) {
+				throw new PlanValidationError(
+					"Arrangement separates a couple that must stay together.",
+				);
+			}
+		}
+	}
 	const metricsRaw = requireRecord(raw.metrics, "Arrangement metrics");
 	const values = [
 		metricsRaw.knownPairWeight,

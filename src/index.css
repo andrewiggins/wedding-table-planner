@@ -29,6 +29,7 @@ body {
 	margin: 0;
 	min-width: 320px;
 	min-height: 100vh;
+	overflow-x: hidden;
 	background:
 		radial-gradient(circle at 82% 0%, #e6eee5 0, transparent 28rem), #f5f2eb;
 }
@@ -105,6 +106,9 @@ h3 {
 .dialog-actions {
 	display: flex;
 	gap: 0.55rem;
+}
+.export-button {
+	color: var(--forest) !important;
 }
 .hero {
 	display: flex;
@@ -249,6 +253,13 @@ h3 {
 	gap: 1rem;
 	align-items: start;
 }
+.feature-grid > *,
+.side-stack,
+.feature-card,
+.group-editor,
+.couple-form {
+	min-width: 0;
+}
 .feature-card {
 	border: 1px solid var(--line);
 	background: var(--paper);
@@ -286,8 +297,16 @@ h3 {
 .add-row,
 .combobox-row {
 	display: grid;
-	grid-template-columns: 1fr auto;
+	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 0.55rem;
+}
+.add-row input,
+.combobox-row input,
+.bulk-fields input,
+.field input,
+.field select {
+	width: 100%;
+	min-width: 0;
 }
 .field-error {
 	display: block;
@@ -824,6 +843,9 @@ footer span:first-child {
 	.header-actions {
 		gap: 0.15rem;
 	}
+	.header-actions button {
+		padding-inline: 0.65rem;
+	}
 	.hero {
 		display: block;
 		padding-top: 3.7rem;
@@ -856,6 +878,12 @@ footer span:first-child {
 	.table-editor-grid,
 	.assignment-grid {
 		grid-template-columns: 1fr;
+	}
+	.add-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.feature-card {
+		padding: 1rem;
 	}
 	.graph-heading {
 		display: grid;

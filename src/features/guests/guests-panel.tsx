@@ -138,6 +138,8 @@ const GroupEditor = ({
 	const [error, setError] = useState<string>();
 	const addMember = (guestOrName: Guest | string): void => {
 		try {
+			if (typeof guestOrName === "string" && guests.length >= 300)
+				throw new Error("A plan can contain up to 300 guests.");
 			const guest =
 				typeof guestOrName === "string"
 					? createGuest(guests, guestOrName)

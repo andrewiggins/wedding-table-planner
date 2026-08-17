@@ -55,6 +55,32 @@ describe("persistence", () => {
 			PlanValidationError,
 		);
 	});
+
+	it("rejects an imported arrangement that separates a required couple", () => {
+		const state = createInitialState();
+		state.plan.guests = [
+			{ id: "one", name: "One" },
+			{ id: "two", name: "Two" },
+		];
+		state.plan.couples = [{ id: "couple", partnerIds: ["one", "two"] }];
+		state.plan.tables = [
+			{ id: "left", name: "Left", capacity: 1 },
+			{ id: "right", name: "Right", capacity: 1 },
+		];
+		state.arrangement = {
+			assignments: { left: ["one"], right: ["two"] },
+			strategy: "random",
+			seed: 1,
+			metrics: {
+				knownPairWeight: 0,
+				familiarTablematePercentage: 0,
+				unfamiliarPairPercentage: 0,
+			},
+		};
+		expect(() => deserializeState(serializeState(state))).toThrow(
+			"separates a couple",
+		);
+	});
 });
 
 describe("app reducer", () => {

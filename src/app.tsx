@@ -103,7 +103,11 @@ export const App = (): JSX.Element => {
 					<span>Wedding Table Planner</span>
 				</a>
 				<div class="header-actions">
-					<Button variant="ghost" onClick={() => downloadPlan(state)}>
+					<Button
+						class="export-button"
+						variant="ghost"
+						onClick={() => downloadPlan(state)}
+					>
 						Export
 					</Button>
 					<Dialog>
@@ -187,10 +191,11 @@ export const App = (): JSX.Element => {
 				)}
 
 				<section class="workspace" aria-label="Wedding planning workspace">
-					<TabList aria-label="Planning steps">
+					<TabList role="tablist" aria-label="Planning steps">
 						{(["guests", "tables", "arrange"] as const).map((item, index) => (
 							<Tab
 								key={item}
+								role="tab"
 								aria-selected={step === item}
 								onClick={() => setStep(item)}
 							>
@@ -210,16 +215,16 @@ export const App = (): JSX.Element => {
 						<p>{activeCopy.description}</p>
 					</div>
 
-					<TabPanel hidden={step !== "guests"}>
+					<TabPanel role="tabpanel" hidden={step !== "guests"}>
 						<GuestsPanel state={state} dispatch={dispatch} />
 					</TabPanel>
-					<TabPanel hidden={step !== "tables"}>
+					<TabPanel role="tabpanel" hidden={step !== "tables"}>
 						<TablesPanel
 							plan={state.plan}
 							onChange={(tables) => dispatch({ type: "set-tables", tables })}
 						/>
 					</TabPanel>
-					<TabPanel hidden={step !== "arrange"}>
+					<TabPanel role="tabpanel" hidden={step !== "arrange"}>
 						<ArrangePanel
 							state={state}
 							onKeepCouplesChange={(value) =>
