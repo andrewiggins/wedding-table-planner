@@ -1,8 +1,8 @@
 {
-  "name": "preact-starter",
+  "name": "wedding-table-planner",
   "type": "module",
   "version": "1.0.0",
-  "description": "Barebones starter for a preact project",
+  "description": "A static website for planning wedding table assignments",
   "main": "dist/index.js",
   "scripts": {
     "build": "vite build",
