@@ -18,6 +18,7 @@
   "author": "Andre Wiggins",
   "license": "MIT",
   "dependencies": {
+    "kinu": "^0.1.4",
     "preact": "^10.22.1"
   },
   "devDependencies": {

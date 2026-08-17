@@ -16,6 +16,9 @@ importers:
 
   .:
     dependencies:
+      kinu:
+        specifier: ^0.1.4
+        version: 0.1.4(preact@10.27.2)
       preact:
         specifier: ^10.22.1
         version: 10.27.2
@@ -691,6 +694,11 @@ packages:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
     engines: {node: '>=6'}
     hasBin: true
+
+  kinu@0.1.4:
+    resolution: {integrity: sha512-4WygCLNgPhr1RNKs09hlkEkNElPpRIcOgnxr7IctgHs6NzMQ4XCUPVDxI0oxDUJ23QK+d23ExMxtzy9qcxrKww==}
+    peerDependencies:
+      preact: ^10.26.8
 
   kolorist@1.8.0:
     resolution: {integrity: sha512-Y+60/zizpJ3HRH8DCss+q95yr6145JXZo46OTpFvDZWLfRCE4qChOyk1b26nMaNpfHHgxagk9dXT5OP0Tfe+dQ==}
@@ -1502,6 +1510,10 @@ snapshots:
   jsesc@3.1.0: {}
 
   json5@2.2.3: {}
+
+  kinu@0.1.4(preact@10.27.2):
+    dependencies:
+      preact: 10.27.2
 
   kolorist@1.8.0: {}
 
