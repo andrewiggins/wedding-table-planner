@@ -1,8 +1,10 @@
-import { Alert, Button, Card, Dialog, Tab, TabList, TabPanel } from "kinu";
+import { Alert, Button, Dialog, Tab, TabList, TabPanel } from "kinu";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useReducer, useState } from "preact/hooks";
 import type { AppState } from "./domain/types";
+import { ArrangePanel } from "./features/arrange/arrange-panel";
 import { GuestsPanel } from "./features/guests/guests-panel";
+import { TablesPanel } from "./features/tables/tables-panel";
 import {
 	deserializeState,
 	loadState,
@@ -212,25 +214,21 @@ export const App = (): JSX.Element => {
 						<GuestsPanel state={state} dispatch={dispatch} />
 					</TabPanel>
 					<TabPanel hidden={step !== "tables"}>
-						<Card padding="lg" class="empty-state">
-							<div class="empty-icon" aria-hidden="true">
-								⌑
-							</div>
-							<h3>No tables yet</h3>
-							<p>Table capacities will be configured here.</p>
-						</Card>
+						<TablesPanel
+							plan={state.plan}
+							onChange={(tables) => dispatch({ type: "set-tables", tables })}
+						/>
 					</TabPanel>
 					<TabPanel hidden={step !== "arrange"}>
-						<Card padding="lg" class="empty-state">
-							<div class="empty-icon" aria-hidden="true">
-								✦
-							</div>
-							<h3>Your seating chart will live here</h3>
-							<p>
-								Add guests and tables first, then choose how to bring people
-								together.
-							</p>
-						</Card>
+						<ArrangePanel
+							state={state}
+							onKeepCouplesChange={(value) =>
+								dispatch({ type: "set-keep-couples", value })
+							}
+							onArrangement={(arrangement) =>
+								dispatch({ type: "set-arrangement", arrangement })
+							}
+						/>
 					</TabPanel>
 				</section>
 			</main>
